@@ -14,7 +14,11 @@
     <div class="admin-content-grid">
 
         <div class="admin-stack">
-            <x-admin.bar-chart title="Sales overview" :data="$salesChart ?? []" />
+            <x-admin.bar-chart
+                title="Sales overview"
+                subtitle="Completed sales · last 7 days"
+                :data="$salesChart ?? []"
+            />
 
             <x-ui.info-card title="Recent Transactions">
                 @forelse (($recentTransactions ?? []) as $sale)

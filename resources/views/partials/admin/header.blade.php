@@ -8,21 +8,14 @@
         <span class="admin-topbar__title">{{ $title ?? __('Admin') }}</span>
     </div>
 
-    <div class="admin-topbar__right">
-        @if ($activity)
+    @if ($activity)
+        <div class="admin-topbar__right">
             <button type="button" class="btn btn--ghost btn--sm" data-activity-toggle aria-controls="activity-panel" aria-expanded="false">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
                     <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/>
                 </svg>
                 <span class="hide-sm">{{ __('Activity') }}</span>
             </button>
-        @endif
-
-        <span class="admin-topbar__user">{{ auth()->user()->username }}</span>
-
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="btn btn--ghost btn--sm">{{ __('Log out') }}</button>
-        </form>
-    </div>
+        </div>
+    @endif
 </header>
