@@ -13,29 +13,13 @@ use App\Http\Controllers\Admin\VisitController;
 use App\Http\Controllers\User\MembershipController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\ShopController;
-use App\Models\User;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
 // Public
 Route::view('/', 'welcome')->name('home');
 Route::view('/terms', 'legal.terms')->name('terms');
 
-Route::get('/dev-login', function () {
-    abort_unless(app()->environment('local'), 404);
-
-    $user = User::firstOrNew(['username' => 'admin.renier']);
-    $user->forceFill([
-        'email' => 'admin.renier@gmail.com',
-        'password' => Hash::make('Admin@12345'),
-        'role' => 'admin',
-    ])->save();
-
-    Auth::login($user, true);
-
-    return redirect('/admin/dashboard');
-});
+Route::redirect('/dev-login', '/login');
 
 // Guest only — login/register (handled by Fortify)
 Route::middleware('guest')->group(function () {
