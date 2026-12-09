@@ -8,7 +8,15 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/css/app.css',
+                'resources/css/admin.css',
+                'resources/css/auth.css',
+                'resources/css/landing.css',
+                'resources/css/user.css',
                 'resources/js/app.js',
+                'resources/js/admin.js',
+                'resources/js/auth.js',
+                'resources/js/landing.js',
+                'resources/js/user.js',
             ],
             refresh: true,
             fonts: [
