@@ -153,9 +153,10 @@ class DatabaseSeeder extends Seeder
         }
 
         // --- Sales + sold_products + payments ---
-        foreach (range(1, 12) as $n) {
+        foreach (range(1, 14) as $n) {
             $memberId = rand(0, 4) > 0 ? collect($memberIds)->random() : null; // some walk-in sales w/ no member
-            $saleDate = now()->subDays(rand(0, 30));
+            $saleDate = now()->subDays(intdiv($n - 1, 2));
+            $saleDate->setTime(rand(7, 20), rand(0, 59));
 
             $items = collect($productIds)->random(rand(1, 3));
             $total = 0;
@@ -232,5 +233,7 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
+
+        $this->call(SalesOverviewSeeder::class);
     }
 }
