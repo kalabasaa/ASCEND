@@ -1,6 +1,6 @@
  <div align="center">
 
-<img src="./public/assets/logo/ascend-wt2.png" alt="Ascend logo" width="370" />
+<img src="./public/assets/logo/ascend-wt2.png" alt="Ascend logo" width="340" />
 
 <br>
 
